@@ -1,0 +1,19 @@
+services:
+  dev:
+    build:
+      context: .
+      args:
+        UID: ${UID:-1001}
+        GID: ${GID:-1001}
+    image: java-maven-dev
+    container_name: java-practice-dev
+    volumes:
+      - ./:/workspace
+      - m2-cache:/home/dev/.m2
+    ports:
+      - 8080:8080
+    stdin_open: true
+    tty: true
+    command: tail -f /dev/null
+volumes:
+  m2-cache: {}
