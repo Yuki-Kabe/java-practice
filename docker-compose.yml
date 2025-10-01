@@ -11,7 +11,8 @@ services:
       - ./:/workspace
       - m2-cache:/home/dev/.m2
     ports:
-      - 8080:8080
+      - 8080:8080 # アプリケーションポート
+      - 5005:5005 # デバッグポート
     stdin_open: true
     tty: true
     command: tail -f /dev/null
